@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Statistik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-purple-950 via-slate-900 to-black text-white min-h-screen">
+
+<!-- MODERN NAVBAR -->
+<nav class="bg-white/5 backdrop-blur-md border-b border-purple-500/20 shadow-lg">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold text-purple-400 tracking-wide">
+            Product Dashboard
+        </h1>
+
+        <div class="space-x-6 text-sm font-medium">
+            <a href="/products" class="hover:text-purple-400 transition">Produk</a>
+            <a href="/statistics" class="text-purple-400">Statistik</a>
+            <a href="/" class="hover:text-purple-400 transition">Home</a>
+        </div>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="max-w-6xl mx-auto mt-12 px-6">
+
+    <h2 class="text-4xl font-bold text-purple-400 mb-8">
+        Statistik Produk
+    </h2>
+
+    <!-- SUMMARY CARDS -->
+    <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Total Produk -->
+        <div class="bg-white/5 backdrop-blur-lg p-6 rounded-2xl border border-purple-500/20 shadow-lg hover:scale-105 transition">
+            <p class="text-sm text-purple-300">Total Produk</p>
+            <h3 class="text-3xl font-bold mt-2" th:text="${totalProducts}"></h3>
+        </div>
+
+        <!-- Rata-rata -->
+        <div class="bg-white/5 backdrop-blur-lg p-6 rounded-2xl border border-purple-500/20 shadow-lg hover:scale-105 transition">
+            <p class="text-sm text-purple-300">Rata-rata Harga</p>
+            <h3 class="text-3xl font-bold mt-2">
+                Rp <span th:text="${averagePrice}"></span>
+            </h3>
+        </div>
+
+        <!-- Stok Rendah -->
+        <div class="bg-white/5 backdrop-blur-lg p-6 rounded-2xl border border-purple-500/20 shadow-lg hover:scale-105 transition">
+            <p class="text-sm text-purple-300">Stok &lt; 20</p>
+            <h3 class="text-3xl font-bold mt-2" th:text="${lowStockCount}"></h3>
+        </div>
+
+    </div>
+
+    <!-- DETAIL SECTION -->
+    <div class="grid md:grid-cols-2 gap-8 mt-12">
+
+        <!-- Per Kategori -->
+        <div class="bg-white/5 backdrop-blur-lg p-6 rounded-2xl border border-purple-500/20 shadow-lg">
+            <h4 class="text-lg font-semibold text-purple-400 mb-4">
+                Total Per Kategori
+            </h4>
+
+            <ul class="space-y-3">
+                <li class="flex justify-between bg-purple-900/40 px-4 py-2 rounded-lg"
+                    th:each="entry : ${totalPerCategory}">
+                    <span th:text="${entry.key}"></span>
+                    <span class="font-semibold" th:text="${entry.value}"></span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Harga Ekstrem -->
+        <div class="bg-white/5 backdrop-blur-lg p-6 rounded-2xl border border-purple-500/20 shadow-lg">
+            <h4 class="text-lg font-semibold text-purple-400 mb-4">
+                Harga Produk
+            </h4>
+
+            <p class="mb-3">
+                <span class="text-purple-300">Termahal:</span><br>
+                <span th:text="${mostExpensive.name}"></span>
+                (Rp <span th:text="${mostExpensive.price}"></span>)
+            </p>
+
+            <p>
+                <span class="text-purple-300">Termurah:</span><br>
+                <span th:text="${cheapest.name}"></span>
+                (Rp <span th:text="${cheapest.price}"></span>)
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer th:fragment="footer"
+        class="bg-[#1e1b2e] border-t border-purple-700 mt-16">
+    <div class="text-center py-4 text-purple-400 text-xs">
+        © 2026 Spring MVC Lab - WEB 202
+    </div>
+
+</footer>
+
+</body>
+</html>

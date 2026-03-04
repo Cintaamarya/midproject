@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- NAVBAR -->
+
+<nav th:fragment="navbar"
+     class="bg-[#1e1b2e] border-b border-purple-700 shadow-lg">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="flex justify-between items-center h-14 gap-6">
+
+            <a th:href="@{/}"
+               class="text-purple-300 text-lg font-bold hover:text-purple-400 transition">
+                🐰🥕 Spring MVC Lab 🥕🐰
+            </a>
+
+            <div class="flex flex-wrap justify-end items-center gap-6 text-sm text-purple-200 flex-1">
+
+                <a th:href="@{/}" class="hover:text-purple-400">Home</a>
+
+                <a th:href="@{/products}"
+                   class="hover:text-purple-400">Produk</a>
+
+                <a th:href="@{/about}"
+                   class="hover:text-purple-400">About</a>
+
+                <a th:href="@{/statistics}"
+                   class="hover:text-purple-400">Statistik</a>
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<!-- FOOTER -->
+
+<footer th:fragment="footer"
+        class="bg-[#1e1b2e] border-t border-purple-700 mt-16">
+    <div class="text-center py-4 text-purple-400 text-xs">
+        © 2026 Spring MVC Lab - WEB 202
+    </div>
+
+</footer>
+
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Detail Produk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#1e1b2e] text-purple-100 min-h-screen flex items-center justify-center">
+
+<div class="bg-[#2a2440] border border-purple-800 rounded-2xl shadow-xl p-8 max-w-lg w-full">
+
+    <h1 class="text-3xl font-semibold text-purple-300 mb-6 text-center"
+        th:text="${product.name}">
+        Nama Produk
+    </h1>
+
+    <div class="space-y-4 text-lg">
+
+        <p>
+            <span class="text-purple-400">Kategori:</span>
+            <span th:text="${product.category}"></span>
+        </p>
+
+        <p>
+            <span class="text-purple-400">Harga:</span>
+            Rp <span th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}"></span>
+        </p>
+
+        <p>
+            <span class="text-purple-400">Stok:</span>
+            <span th:text="${product.stock}"></span>
+        </p>
+
+    </div>
+
+    <a th:href="@{/products}"
+       class="block mt-6 text-center bg-purple-700 hover:bg-purple-600
+              transition py-2 rounded-lg">
+        Back to Products
+    </a>
+
+</div>
+
+</body>
+</html>

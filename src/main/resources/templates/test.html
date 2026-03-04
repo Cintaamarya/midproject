@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-[#1e1b2e] flex items-center justify-center text-purple-100">
+
+<div class="text-center px-6">
+
+    <p class="text-purple-400 text-sm mb-3">
+        System Message
+    </p>
+
+    <h1 class="text-4xl font-semibold text-purple-300"
+        th:text="${message}">
+        Message
+    </h1>
+
+</div>
+
+</body>
+</html>

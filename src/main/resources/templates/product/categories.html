@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Categories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#1e1b2e] min-h-screen text-purple-100">
+
+<div class="max-w-4xl mx-auto px-6 py-12">
+
+    <!-- Title -->
+    <h1 class="text-3xl font-semibold text-purple-300 mb-8 text-center">
+        Daftar Kategori
+    </h1>
+
+    <!-- Categories -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        <div th:each="category : ${categories}">
+            <a th:href="@{/products/category/{cat}(cat=${category})}"
+               th:text="${category}"
+               class="block text-center bg-[#2a2440] border border-purple-700
+                      py-4 rounded-lg hover:bg-[#332b55] transition">
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Back Button -->
+    <div class="mt-8 text-center">
+        <a th:href="@{/products}"
+           class="inline-block px-5 py-2 border border-purple-600
+                  text-purple-300 rounded-lg hover:bg-[#2a2440] transition">
+            Back to Products
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

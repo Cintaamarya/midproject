@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#1e1b2e] text-purple-100">
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<section class="text-center py-16 px-6">
+
+    <h1 class="text-4xl font-semibold text-purple-300 mb-4"
+        th:text="${title}">
+        Welcome
+    </h1>
+
+    <p class="text-purple-400 max-w-xl mx-auto mb-8"
+       th:text="${description}">
+        Description
+    </p>
+
+    <a th:href="@{/products}"
+       class="inline-block px-6 py-2 rounded bg-purple-700 hover:bg-purple-600 transition">
+        Lihat Semua Produk
+    </a>
+
+</section>
+
+<section class="max-w-5xl mx-auto px-6 pb-16">
+
+    <h2 class="text-xl font-semibold text-purple-300 mb-6 text-center">
+        Kategori
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        <a th:href="@{/products/category/Elektronik}"
+           class="p-6 rounded-lg bg-[#2a2440] border border-purple-700 text-center hover:bg-[#332b55] transition">
+            Elektronik
+        </a>
+
+        <a th:href="@{/products/category/Buku}"
+           class="p-6 rounded-lg bg-[#2a2440] border border-purple-700 text-center hover:bg-[#332b55] transition">
+            Buku
+        </a>
+
+        <a th:href="@{/products/category/Makanan}"
+           class="p-6 rounded-lg bg-[#2a2440] border border-purple-700 text-center hover:bg-[#332b55] transition">
+            Makanan
+        </a>
+
+    </div>
+
+</section>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>About</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-[#1e1b2e] text-purple-100">
+
+<div class="max-w-3xl mx-auto px-6 py-16">
+
+    <!-- Header -->
+    <div class="text-center mb-10">
+        <h1 class="text-3xl font-semibold text-purple-300"
+            th:text="${appName}">
+            App Name
+        </h1>
+        <p class="text-purple-400 mt-2">
+            Application Information
+        </p>
+    </div>
+
+    <!-- Info -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+
+        <div class="bg-[#2a2440] border border-purple-700 rounded-lg p-5">
+            <p class="text-sm text-purple-400 mb-1">Version</p>
+            <p class="text-xl font-medium" th:text="${version}">1.0.0</p>
+        </div>
+
+        <div class="bg-[#2a2440] border border-purple-700 rounded-lg p-5">
+            <p class="text-sm text-purple-400 mb-1">Author</p>
+            <p class="text-xl font-medium" th:text="${author}">Your Name</p>
+        </div>
+
+    </div>
+
+    <!-- Technologies -->
+    <div class="bg-[#2a2440] border border-purple-800 rounded-lg p-6">
+        <h3 class="text-lg font-semibold mb-4 text-purple-300">
+            Technologies Used
+        </h3>
+
+        <div class="flex flex-wrap gap-2">
+            <span th:each="tech : ${technologies}"
+                  th:text="${tech}"
+                  class="px-3 py-1 rounded bg-purple-700 text-sm">
+                Technology
+            </span>
+        </div>
+    </div>
+
+    <!-- Button -->
+    <div class="text-center mt-8">
+        <a th:href="@{/}"
+           class="inline-block px-5 py-2 rounded bg-purple-700 hover:bg-purple-600 transition">
+            Back to Home
+        </a>
+    </div>
+
+</div>
+<!-- FOOTER -->
+<footer th:fragment="footer"
+        class="bg-[#1e1b2e] border-t border-purple-700 mt-16">
+    <div class="text-center py-4 text-purple-400 text-xs">
+        © 2026 Spring MVC Lab - WEB 202
+    </div>
+
+</footer>
+</body>
+</html>
